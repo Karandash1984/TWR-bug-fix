@@ -10,7 +10,7 @@ Mussolini can no longer be appointer as a minister after death
 Banat pillages events now not fire once
 twrbritainpolitics.91.c now doesn't have wrong tooltip
 Clean SPA_ideas_of_an_european_community focus effects
-Remove unnecessary prerequisites from some Russian Reunification decisions
+Remove unnecessary prerequisites from some Russian Reunification decisions and Liberate Petrograd decision
 Fixed icbm_equipment to icbm_equipment_equipment_1 in Gotenland decisions
 
 RU:
@@ -23,5 +23,5 @@ Friedrich Olbrichf теперь доступен при идеологии на�
 Ивенты итогов рейда на Сербию Банатом теперь не одноразовые
 twrbritainpolitics.91.c теперь не отображает тултип как если бы давал поддержку традиционалистам
 Изменил эффекты испанского фокуса SPA_ideas_of_an_european_community убрав бесполезную часть
-Убрал лишние требования у некоторых решений Russian Reunification
+Убрал лишние требования у некоторых решений Russian Reunification и у решения Liberate Petrograd
 Изменил icbm_equipment на icbm_equipment_equipment_1 в решениях Готенленда
