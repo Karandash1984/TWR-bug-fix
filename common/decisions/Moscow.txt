@@ -1,0 +1,327 @@
+operations = {
+	INVADE_PETERSBURG = {
+		icon = eng_blackshirt_march
+		allowed = {
+			OR = {
+				tag = SMO
+				tag = RMD
+				tag = RSB
+				tag = BLG
+			}
+		}
+		available = {
+			country_exists = PET
+			NOT = {
+				has_war_with = PET
+			}
+			if = {
+			limit = { tag = PET }
+			LAT = { is_subject_of = ROOT }
+			EST = { is_subject_of = ROOT }
+			}
+		}
+		visible = {
+			country_exists = PET
+			NOT = {
+				has_war_with = PET
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				tag = SMO
+				country_exists = RMD
+			}
+			modifier = {
+				factor = 0
+				tag = RMD
+				country_exists = SMO
+			}
+			modifier = {
+				factor = 0
+				tag = BLG
+				OR = {
+				has_war_with = LAT
+				has_war_with = EST
+				}
+			}
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision INVADE_PETERSBURG"
+			declare_war_on = {
+				target = PET
+				type = annex_everything
+			}
+			195 = { add_core_of = ROOT }
+		}
+	}
+	BLG_MOVE_CAPITAL = {
+		icon = eng_trade_unions_support
+		allowed = {
+			tag = BLG
+		}
+		available = {
+			owns_state = 195
+		}
+		visible = {
+			owns_state = 195
+		}
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 100
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision BLG_MOVE_CAPITAL"
+			set_capital = { state = 195 }
+		}
+	}
+	SMO_MOVE_CAPITAL = {
+		icon = eng_trade_unions_support
+		allowed = {
+			tag = SMO
+		}
+		available = {
+			owns_state = 219
+		}
+		visible = {
+			owns_state = 219
+		}
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 100
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision SMO_MOVE_CAPITAL"
+			set_capital = { state = 219 }
+		}
+	}
+	INVADE_ARKHANGELSK = {
+		icon = eng_blackshirt_march
+		allowed = {
+			OR = {
+				tag = SMO
+				tag = RMD
+				tag = RSB
+			}
+		}
+		available = {
+			country_exists = WSP
+			NOT = {
+				has_war_with = WSP
+			}
+		}
+		visible = {
+			country_exists = WSP
+			NOT = {
+				has_war_with = WSP
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				tag = SMO
+				country_exists = RMD
+			}
+			modifier = {
+				factor = 0
+				tag = RMD
+				country_exists = SMO
+			}
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision INVADE_ARKHANGELSK"
+			declare_war_on = {
+				target = WSP
+				type = annex_everything
+			}
+			214 = { add_core_of = ROOT }
+		}
+	}
+
+	INVADE_NOVGOROD = {
+		icon = eng_blackshirt_march
+		allowed = {
+			OR = {
+				tag = RMD
+			}
+		}
+		available = {
+			country_exists = BLG
+			NOT = {
+				has_war_with = BLG
+			}
+		}
+		visible = {
+			country_exists = BLG
+			NOT = {
+				has_war_with = BLG
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				tag = RMD
+				country_exists = SMO
+			}
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision INVADE_NOVGOROD"
+			declare_war_on = {
+				target = BLG
+				type = annex_everything
+			}
+			208 = { add_core_of = ROOT }
+			209 = { add_core_of = ROOT }
+			210 = { add_core_of = ROOT }
+			263 = { add_core_of = ROOT }
+			96 = { add_core_of = ROOT }
+			204 = { add_core_of = ROOT }
+			206 = { add_core_of = ROOT }
+			207 = { add_core_of = ROOT }
+			928 = { add_core_of = ROOT }
+			1006 = { add_core_of = ROOT }
+			195 = { add_core_of = ROOT } #incase they dont declare on petrograd breakaway (aka if novgorod gets them first)
+		}
+	}
+	JOIN_BELARUS_FACTION = {
+		icon = eng_blackshirt_march
+		allowed = {
+			tag = SMO
+		}
+		available = {
+			BLR = {
+				is_communist = yes
+				is_faction_leader = yes
+				has_country_flag = BLR_MINSK_FRONT
+			}
+			AND = {
+				NOT = {
+					country_exists = RSB
+					country_exists = RMD
+					country_exists = RMO
+				}
+				EST = {
+					OR = {
+						is_in_faction_with = BLR
+						exists = no
+					}
+				}
+				LAT = {
+					OR = {
+						is_in_faction_with = BLR
+						exists = no
+					}
+				}
+				LIT = {
+					OR = {
+						is_in_faction_with = BLR
+						exists = no
+					}
+				}
+				has_war = no
+			}
+		}
+		visible = {
+			BLR = {
+				is_communist = yes
+				is_faction_leader = yes
+			}
+		}
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 100
+		}
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision JOIN_BELARUS_FACTION"
+			BLR = {
+				add_to_faction = SMO
+			}
+		}
+	}
+	FORM_WEST_SOVIET_COMMISARIAT = {
+		icon = eng_trade_unions_support
+		allowed = {
+			tag = SMO
+		}
+		available = {
+			SMO = {
+				is_in_faction_with = BLR
+				is_in_faction_with = BLG
+				has_war = no
+			}
+			BLR = {
+				is_faction_leader = yes
+				has_country_flag = BLR_MINSK_FRONT
+				has_war = no
+			}
+			BLG = {
+				has_war = no
+			}
+			EST = {
+				OR = {
+					is_in_faction_with = SMO
+					exists = no
+				}
+			}
+			LAT = {
+				OR = {
+					is_in_faction_with = SMO
+					exists = no
+				}
+			}
+			LIT = {
+				OR = {
+					is_in_faction_with = SMO
+					exists = no
+				}
+			}
+		}
+		visible = {
+			SMO = {
+				is_communist = yes
+				is_in_faction_with = BLR
+				is_in_faction_with = BLG
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		days_remove = 30
+		ai_will_do = {
+			base = 100
+		}
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision FORM_WEST_SOVIET_COMMISARIAT"
+			BLR = {
+				country_event = {
+					id = twrostlandcw.17
+					days = 2
+				}
+			}
+		}
+	}
+}
