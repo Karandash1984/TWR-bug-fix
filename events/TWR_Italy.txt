@@ -4344,6 +4344,7 @@ country_event = {
 				transfer_state = 981
 				transfer_state = 982
 				transfer_state = 983
+				transfer_state = 1296
 				IF = {
 					limit = {
 						owns_state = 819
